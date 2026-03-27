@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🍥 Naruto Jutsu Detector – Hand Seal Recognizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Animated background particles -->
+  <div class="particles" id="particles"></div>
+
+  <div class="container">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="banner-img-wrap">
+        <img src="banner.png" alt="Naruto Hand Seals" class="banner-img" />
+        <div class="banner-overlay">
+          <h1 class="title">忍術 Jutsu Detector</h1>
+          <p class="subtitle">Form your hand seal — unleash your chakra!</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Seal cards -->
+    <div class="seal-cards">
+      <div class="seal-card" id="card-Dog">
+        <div class="seal-emoji">🐕</div>
+        <div class="seal-name">Dog</div>
+        <div class="seal-jp">犬</div>
+        <div class="seal-bar-wrap"><div class="seal-bar" id="bar-Dog"></div></div>
+        <div class="seal-pct" id="pct-Dog">0%</div>
+      </div>
+      <div class="seal-card" id="card-Bird">
+        <div class="seal-emoji">🐦</div>
+        <div class="seal-name">Bird</div>
+        <div class="seal-jp">鳥</div>
+        <div class="seal-bar-wrap"><div class="seal-bar" id="bar-Bird"></div></div>
+        <div class="seal-pct" id="pct-Bird">0%</div>
+      </div>
+      <div class="seal-card" id="card-Monkey">
+        <div class="seal-emoji">🐒</div>
+        <div class="seal-name">Monkey</div>
+        <div class="seal-jp">申</div>
+        <div class="seal-bar-wrap"><div class="seal-bar" id="bar-Monkey"></div></div>
+        <div class="seal-pct" id="pct-Monkey">0%</div>
+      </div>
+    </div>
+
+    <!-- Main panel -->
+    <div class="main-panel">
+
+      <!-- Webcam box -->
+      <div class="webcam-section">
+        <div class="webcam-frame" id="webcam-frame">
+          <div class="webcam-placeholder" id="webcam-placeholder">
+            <div class="placeholder-icon">📷</div>
+            <p>Camera not started</p>
+          </div>
+          <div id="webcam-container"></div>
+          <div class="scan-line" id="scan-line"></div>
+        </div>
+
+        <!-- Detected seal big display -->
+        <div class="detected-seal" id="detected-seal">
+          <span id="detected-emoji">🤫</span>
+          <span id="detected-label">Waiting...</span>
+        </div>
+
+        <!-- Start button -->
+        <button class="start-btn" id="start-btn" onclick="init()">
+          <span class="btn-icon">⚡</span> Activate Chakra
+        </button>
+      </div>
+
+      <!-- Info panel -->
+      <div class="info-section">
+        <div class="jutsu-display" id="jutsu-display">
+          <div class="jutsu-idle">
+            <p>🌀 Form a hand seal in front of the camera</p>
+            <p class="hint">Place your hand in the frame and hold a pose</p>
+          </div>
+        </div>
+
+        <div class="sound-controls">
+          <h3>🔊 Sound Settings</h3>
+          <label class="toggle-row">
+            <span>Enable Sounds</span>
+            <input type="checkbox" id="sound-toggle" checked />
+            <div class="toggle-slider"></div>
+          </label>
+          <label class="toggle-row">
+            <span>Continuous Mode</span>
+            <input type="checkbox" id="continuous-toggle" />
+            <div class="toggle-slider"></div>
+          </label>
+          <div class="volume-row">
+            <span>Volume</span>
+            <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.7" />
+          </div>
+          <div class="threshold-row">
+            <span>Confidence threshold: <strong id="threshold-label">99%</strong></span>
+            <input type="range" id="threshold-slider" min="0.3" max="0.99" step="0.01" value="0.99" />
+          </div>
+        </div>
+
+        <div class="instructions">
+          <h3>📜 How to use</h3>
+          <ol>
+            <li>Put your <code>model.json</code>, <code>metadata.json</code>, and weights in <code>my_model/</code></li>
+            <li>Serve the folder with a local HTTP server (e.g. <code>npx serve .</code>)</li>
+            <li>Click <strong>Activate Chakra</strong></li>
+            <li>Form a hand seal — hear the jutsu!</li>
+          </ol>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Detection log -->
+    <div class="log-section">
+      <h3>📓 Detection Log</h3>
+      <div class="log-entries" id="log-entries">
+        <div class="log-entry log-idle">Waiting for activation…</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- TF + Teachable Machine -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
